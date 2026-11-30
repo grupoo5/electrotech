@@ -1,6 +1,13 @@
 (() => {
   "use strict";
 
+  /* ===== Configuração da loja (preencha com os dados reais) ===== */
+  // Número do WhatsApp com indicativo, só algarismos. Vazio: o cliente escolhe o contacto.
+  const WHATSAPP_LOJA = "";
+  // Fotografias autênticas dos produtos: id do produto -> caminho do ficheiro.
+  // Exemplo: 1: "imagens/fotos/portatil-aurora-14.jpg"
+  const FOTOS = {};
+
   // Caminho da ilustração de cada tipo de produto (pasta "imagens").
   const criarImagem = (tipo) => "imagens/" + tipo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".svg";
 
@@ -26,11 +33,11 @@
     [16, "Cabo HDMI 2.1 1,5 m", "Acessórios", "Cabos", 8000, 6500, 18, "Cabo HDMI de alta velocidade compatível com vídeo 4K.", false],
     [17, "Coluna Bluetooth Onda Mini", "Acessórios", "Colunas Bluetooth", 32000, 27500, 16, "Coluna portátil resistente a salpicos, com 12 horas de reprodução.", true]
   ].map(([id, nome, categoria, tipo, preco, promocao, stock, descricao, destaque]) =>
-    ({ id, nome, categoria, tipo, preco, promocao, stock, descricao, destaque, imagem: criarImagem(tipo) }));
+    ({ id, nome, categoria, tipo, preco, promocao, stock, descricao, destaque, imagem: FOTOS[id] || criarImagem(tipo), temFoto: Boolean(FOTOS[id]) }));
 
   const CATEGORIAS = { "Computadores": "Portáteis", "Telemóveis": "Smartphones", "Acessórios": "Auscultadores" };
-  const CHAVE_CARRINHO = "planalto-carrinho";
-  const CHAVE_NOME = "planalto-nome";
+  const CHAVE_CARRINHO = "electrotech-carrinho";
+  const CHAVE_NOME = "electrotech-nome";
 
   const $ = (selector) => document.querySelector(selector);
   const elementos = {
@@ -93,6 +100,18 @@
   const textoStock = (p) => p.stock > 0
     ? `<p class="estado-stock">Em stock: ${p.stock} unidades</p>`
     : '<p class="estado-stock sem-stock">Esgotado</p>';
+
+  // Troca a ilustração pela fotografia, quando existir em FOTOS.
+  function aplicarFotos() {
+    PRODUTOS.filter((p) => p.temFoto).forEach((p) => {
+      document.querySelectorAll(`[data-detalhes="${p.id}"]`).forEach((botao) => {
+        const imagem = botao.closest(".cartao-produto").querySelector(".imagem-produto");
+        imagem.src = p.imagem;
+        imagem.alt = p.nome;
+        imagem.classList.add("com-fotografia");
+      });
+    });
+  }
 
   /* ===== Pesquisa e filtros combinados ===== */
   function filtrarProdutos() {
@@ -157,7 +176,7 @@
     const p = obterProduto(id);
     const disponivel = p.stock - (carrinho.get(p.id) || 0);
     elementos.conteudoDetalhes.innerHTML = `
-      <img class="imagem-detalhes" src="${p.imagem}" alt="Ilustração ampliada de ${p.nome}">
+      <img class="imagem-detalhes${p.temFoto ? " com-fotografia" : ""}" src="${p.imagem}" alt="${p.temFoto ? "" : "Ilustração ampliada de "}${p.nome}">
       <div class="texto-detalhes">
         <p class="categoria-produto">${p.categoria} · ${p.tipo}</p>
         <h2 id="titulo-detalhes">${p.nome}</h2>
@@ -209,7 +228,7 @@
       artigos += quantidade;
       return `
         <li class="item-carrinho" data-id="${id}">
-          <img class="imagem-item" src="${p.imagem}" alt="${p.nome}">
+          <img class="imagem-item${p.temFoto ? " com-fotografia" : ""}" src="${p.imagem}" alt="${p.nome}">
           <div>
             <h3 class="nome-item">${p.nome}</h3>
             <p>Preço unitário: ${formatarPreco(precoActual(p))}</p>
@@ -225,6 +244,7 @@
     }).join("");
 
     elementos.contador.textContent = artigos;
+    if ($("#resumo-pedido")) desenharPedido();
     $("#carrinho-vazio").hidden = carrinho.size > 0;
     $("#resumo-carrinho").hidden = carrinho.size === 0;
     $("#subtotal-geral").textContent = formatarPreco(total);
@@ -257,6 +277,63 @@
     // Mantém o foco do teclado depois de redesenhar a lista.
     const novoItem = elementos.listaCarrinho.querySelector(`[data-id="${id}"]`);
     (novoItem.querySelector(`[data-accao="${accao}"]:not(:disabled)`) || novoItem.querySelector("[data-accao]:not(:disabled)")).focus();
+  }
+
+  /* ===== Finalizar compra ===== */
+  function desenharPedido() {
+    let total = 0;
+    const lista = $("#resumo-pedido");
+    lista.replaceChildren(...[...carrinho].map(([id, quantidade]) => {
+      const p = obterProduto(id);
+      const subtotal = precoActual(p) * quantidade;
+      total += subtotal;
+      const linha = document.createElement("li");
+      linha.textContent = `${quantidade} × ${p.nome}: ${formatarPreco(subtotal)}`;
+      return linha;
+    }));
+    $("#total-pedido").textContent = formatarPreco(total);
+    $("#area-pedido").hidden = carrinho.size === 0;
+    $("#pedido-vazio").hidden = carrinho.size > 0;
+    $("#pedido-pronto").hidden = true; // um pedido antigo deixa de ser válido
+  }
+
+  function prepararPedido(evento) {
+    evento.preventDefault();
+    const nome = $("#campo-cliente").value.trim();
+    const telefone = $("#campo-telefone").value.replace(/[\s-]/g, "").replace(/^\+?244/, "");
+    const morada = $("#campo-morada").value.trim();
+    const erro = $("#erro-pedido");
+    const campoInvalido = !nome ? "#campo-cliente" : !/^\d{9}$/.test(telefone) ? "#campo-telefone" : !morada ? "#campo-morada" : "";
+    erro.hidden = !campoInvalido;
+    ["#campo-cliente", "#campo-telefone", "#campo-morada"].forEach((id) => $(id).setAttribute("aria-invalid", id === campoInvalido));
+    if (campoInvalido) {
+      erro.textContent = campoInvalido === "#campo-telefone" ? "Indique um telefone com 9 dígitos." : "Preencha todos os campos.";
+      $("#pedido-pronto").hidden = true;
+      $(campoInvalido).focus();
+      return;
+    }
+    const linhas = [...$("#resumo-pedido").children].map((li) => li.textContent);
+    const texto = ["Pedido ElectroTech", ...linhas, `Total: ${$("#total-pedido").textContent}`,
+      `Nome: ${nome}`, `Telefone: ${telefone}`, `Morada: ${morada}`,
+      `Pagamento: ${$("#campo-pagamento").value}`].join("\n");
+    $("#texto-pedido").textContent = texto;
+    $("#ligacao-whatsapp").href = `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(texto)}`;
+    $("#pedido-pronto").hidden = false;
+    $("#pedido-pronto").scrollIntoView();
+  }
+
+  async function copiarPedido() {
+    try {
+      await navigator.clipboard.writeText($("#texto-pedido").textContent);
+      notificar("Pedido copiado.");
+    } catch { notificar("Não foi possível copiar. Seleccione o texto manualmente.", true); }
+  }
+
+  function prepararFinalizacao() {
+    desenharPedido();
+    $("#formulario-pedido").addEventListener("submit", prepararPedido);
+    $("#formulario-pedido").addEventListener("input", () => { $("#pedido-pronto").hidden = true; });
+    $("#botao-copiar").addEventListener("click", copiarPedido);
   }
 
   /* ===== Menu móvel e perfil ===== */
@@ -338,7 +415,17 @@
   function iniciar() {
     $("#ano-actual").textContent = new Date().getFullYear();
     // Só as páginas com catálogo precisam de preparar os filtros.
+    aplicarFotos();
+    const cabecalho = $(".cabecalho");
+    const medirCabecalho = () => {
+      if (!elementos.menu.classList.contains("menu-aberto")) {
+        document.documentElement.style.setProperty("--altura-cabecalho", `${cabecalho.offsetHeight}px`);
+      }
+    };
+    medirCabecalho();
+    window.addEventListener("resize", medirCabecalho);
     if (elementos.catalogo) prepararCatalogo();
+    if ($("#formulario-pedido")) prepararFinalizacao();
     desenharCarrinho();
     ligarEventos();
   }

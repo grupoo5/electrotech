@@ -2,12 +2,14 @@
 <html lang="pt-AO">
   <head>
     <meta charset="UTF-8" />
+    <meta name="theme-color" content="#218088" />
+    <link rel="icon" href="imagens/logotipo.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Planalto Tech: computadores, telemóveis e acessórios. Loja de demonstração."
+      content="ElectroTech: computadores, telemóveis e acessórios. Loja de demonstração."
     />
-    <title>Telemóveis | Planalto Tech</title>
+    <title>Telemóveis | ElectroTech</title>
     <link rel="stylesheet" href="estilos.css" />
     <script src="script.js" defer></script>
   </head>
@@ -16,7 +18,12 @@
     <svg xmlns="http://www.w3.org/2000/svg" class="oculto-visualmente" aria-hidden="true">
       <symbol id="icone-logotipo" viewBox="0 0 32 32">
         <rect width="32" height="32" rx="8" fill="#218088" />
-        <path d="M5 23l8-11 5 6 3-4 6 9z" fill="#FFFFFF" />
+        <path
+          d="M6 10h8M6 16h6M6 22h8M7 10v12M16 10h10M21 10v12"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="2.5"
+        />
       </symbol>
       <symbol id="icone-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
       <symbol id="icone-pesquisa" viewBox="0 0 24 24">
@@ -53,7 +60,7 @@
 
         <a class="logotipo" href="index.html">
           <svg class="imagem-logotipo" aria-hidden="true"><use href="#icone-logotipo" /></svg>
-          <span class="nome-loja">Planalto Tech</span>
+          <span class="nome-loja">ElectroTech</span>
         </a>
 
         <nav id="menu-navegacao" class="menu-navegacao" aria-label="Navegação principal">
@@ -334,7 +341,7 @@
         <div>
           <p class="logotipo logotipo-rodape">
             <svg class="imagem-logotipo" aria-hidden="true"><use href="#icone-logotipo" /></svg>
-            <span class="nome-loja">Planalto Tech</span>
+            <span class="nome-loja">ElectroTech</span>
           </p>
           <p>Loja de demonstração de dispositivos electrónicos.</p>
         </div>
@@ -375,7 +382,7 @@
       <p class="direitos-reservados">
         ©
         <span id="ano-actual">2026</span>
-        Planalto Tech. Todos os direitos reservados.
+        ElectroTech. Todos os direitos reservados.
       </p>
     </footer>
 
@@ -416,6 +423,9 @@
             <span>Total da compra</span>
             <strong id="total-compra"></strong>
           </p>
+          <a class="botao botao-principal botao-finalizar" href="finalizar.html">
+            Finalizar compra
+          </a>
         </div>
       </div>
     </dialog>
