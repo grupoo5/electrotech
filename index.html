@@ -15,7 +15,11 @@
   </head>
   <body>
     <!-- Ícones reutilizáveis -->
-    <svg xmlns="http://www.w3.org/2000/svg" class="oculto-visualmente" aria-hidden="true">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="oculto-visualmente"
+      aria-hidden="true"
+    >
       <symbol id="icone-logotipo" viewBox="0 0 32 32">
         <rect width="32" height="32" rx="8" fill="#218088" />
         <path
@@ -25,7 +29,9 @@
           stroke-width="2.5"
         />
       </symbol>
-      <symbol id="icone-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="icone-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
       <symbol id="icone-pesquisa" viewBox="0 0 24 24">
         <circle cx="11" cy="11" r="7" />
         <path d="M20 20l-4-4" />
@@ -35,14 +41,18 @@
         <circle cx="9" cy="20" r="1.4" />
         <circle cx="17" cy="20" r="1.4" />
       </symbol>
-      <symbol id="icone-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+      <symbol id="icone-fechar" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </symbol>
       <symbol id="icone-utilizador" viewBox="0 0 24 24">
         <circle cx="12" cy="8" r="4" />
         <path d="M4 21c1-5 15-5 16 0" />
       </symbol>
     </svg>
 
-    <a class="ligacao-saltar" href="#conteudo-principal">Saltar para o conteúdo</a>
+    <a class="ligacao-saltar" href="#conteudo-principal"
+      >Saltar para o conteúdo</a
+    >
 
     <!-- Cabeçalho e navegação -->
     <header class="cabecalho">
@@ -59,12 +69,20 @@
         </button>
 
         <a class="logotipo" href="index.html">
-          <svg class="imagem-logotipo" aria-hidden="true"><use href="#icone-logotipo" /></svg>
+          <svg class="imagem-logotipo" aria-hidden="true">
+            <use href="#icone-logotipo" />
+          </svg>
           <span class="nome-loja">ElectroTech</span>
         </a>
 
-        <nav id="menu-navegacao" class="menu-navegacao" aria-label="Navegação principal">
-          <a class="ligacao-menu" href="index.html" aria-current="page">Início</a>
+        <nav
+          id="menu-navegacao"
+          class="menu-navegacao"
+          aria-label="Navegação principal"
+        >
+          <a class="ligacao-menu" href="index.html" aria-current="page"
+            >Início</a
+          >
           <a class="ligacao-menu" href="catalogo.html">Catálogo</a>
           <a class="ligacao-menu" href="computadores.html">Computadores</a>
           <a class="ligacao-menu" href="telemoveis.html">Telemóveis</a>
@@ -89,7 +107,9 @@
             autocomplete="off"
           />
           <button type="submit" class="botao-pesquisa" aria-label="Pesquisar">
-            <svg class="icone" aria-hidden="true"><use href="#icone-pesquisa" /></svg>
+            <svg class="icone" aria-hidden="true">
+              <use href="#icone-pesquisa" />
+            </svg>
           </button>
         </form>
 
@@ -100,7 +120,9 @@
           aria-haspopup="dialog"
           aria-label="Perfil do utilizador"
         >
-          <svg class="icone" aria-hidden="true"><use href="#icone-utilizador" /></svg>
+          <svg class="icone" aria-hidden="true">
+            <use href="#icone-utilizador" />
+          </svg>
         </button>
 
         <button
@@ -109,7 +131,9 @@
           class="botao-icone botao-carrinho"
           aria-haspopup="dialog"
         >
-          <svg class="icone" aria-hidden="true"><use href="#icone-carrinho" /></svg>
+          <svg class="icone" aria-hidden="true">
+            <use href="#icone-carrinho" />
+          </svg>
           <span class="oculto-visualmente">Abrir carrinho, artigos:</span>
           <span id="contador-carrinho" class="contador-carrinho">0</span>
         </button>
@@ -129,16 +153,20 @@
         <div class="contentor grelha-principal">
           <div class="texto-principal">
             <p class="selo-principal">Promoções da época</p>
-            <h1 class="titulo-principal">Tecnologia que acompanha o seu ritmo</h1>
+            <h1 class="titulo-principal">
+              Tecnologia que acompanha o seu ritmo
+            </h1>
             <p class="descricao-principal">
-              Computadores, telemóveis e acessórios seleccionados para estudar, trabalhar e se
-              divertir.
+              Computadores, telemóveis e acessórios seleccionados para estudar,
+              trabalhar e se divertir.
             </p>
-            <a class="botao botao-claro" href="catalogo.html">Explorar produtos</a>
+            <a class="botao botao-claro" href="catalogo.html"
+              >Explorar produtos</a
+            >
           </div>
           <img
             id="imagem-principal"
-            src="imagens/portateis.svg"
+            src="img-potatil/portatilp.jpg"
             class="imagem-principal"
             alt="Ilustração de um computador portátil"
             width="400"
@@ -152,28 +180,43 @@
         <h2 id="titulo-categorias" class="titulo-secao">Categorias</h2>
         <div id="lista-categorias" class="lista-categorias">
           <a class="cartao-categoria" href="computadores.html">
-            <img class="imagem-categoria" src="imagens/portateis.svg" alt="" />
+            <img
+              class="imagem-categoria"
+              src="img-potatil/portatil2.jpg"
+              alt=""
+            />
             <span>Computadores</span>
           </a>
           <a class="cartao-categoria" href="telemoveis.html">
-            <img class="imagem-categoria" src="imagens/smartphones.svg" alt="" />
+            <img
+              class="imagem-categoria"
+              src="img-telefones/xiaomi_18proMax.png"
+              alt=""
+            />
             <span>Telemóveis</span>
           </a>
           <a class="cartao-categoria" href="acessorios.html">
-            <img class="imagem-categoria" src="imagens/auscultadores.svg" alt="" />
+            <img
+              class="imagem-categoria"
+              src="img-acessorios/auricular.jpg"
+              alt=""
+            />
             <span>Acessórios</span>
           </a>
         </div>
       </section>
 
       <!-- Produtos em destaque -->
-      <section class="contentor secao secao-destaques" aria-labelledby="titulo-destaques">
+      <section
+        class="contentor secao secao-destaques"
+        aria-labelledby="titulo-destaques"
+      >
         <h2 id="titulo-destaques" class="titulo-secao">Produtos em destaque</h2>
         <div id="lista-destaques" class="lista-produtos">
           <article class="cartao-produto" data-id="1">
             <img
               class="imagem-produto"
-              src="imagens/portateis.svg"
+              src="img-potatil/portatil1.jpg"
               alt="Ilustração de Portátil Aurora 14"
               loading="lazy"
               width="400"
@@ -214,7 +257,7 @@
           <article class="cartao-produto" data-id="4">
             <img
               class="imagem-produto"
-              src="imagens/computadores-de-secretaria.svg"
+              src="img-pcmesa-monitores/c.mesa.jpg"
               alt="Ilustração de Torre Kuma Gamer"
               loading="lazy"
               width="400"
@@ -222,7 +265,9 @@
             />
             <span class="etiqueta-promocao">Promoção -7%</span>
             <div class="informacao-produto">
-              <p class="categoria-produto">Computadores · Computadores de secretária</p>
+              <p class="categoria-produto">
+                Computadores · Computadores de secretária
+              </p>
               <h3 class="nome-produto">Torre Kuma Gamer</h3>
               <p class="bloco-preco">
                 <span class="preco-produto">815&nbsp;000&nbsp;Kz</span>
@@ -255,7 +300,7 @@
           <article class="cartao-produto" data-id="5">
             <img
               class="imagem-produto"
-              src="imagens/monitores.svg"
+              src="img-pcmesa-monitores/monitor.jpg"
               alt="Ilustração de Monitor Lumina 24"
               loading="lazy"
               width="400"
@@ -296,8 +341,8 @@
           <article class="cartao-produto" data-id="7">
             <img
               class="imagem-produto"
-              src="imagens/smartphones.svg"
-              alt="Ilustração de Smartphone Nuvo X5"
+              src="img-telefones/iphone x.jpg"
+              alt="Ilustração de Iphone X"
               loading="lazy"
               width="400"
               height="300"
@@ -305,7 +350,7 @@
             <span class="etiqueta-promocao">Promoção -11%</span>
             <div class="informacao-produto">
               <p class="categoria-produto">Telemóveis · Smartphones</p>
-              <h3 class="nome-produto">Smartphone Nuvo X5</h3>
+              <h3 class="nome-produto">Smartphone Iphone X</h3>
               <p class="bloco-preco">
                 <span class="preco-produto">165&nbsp;000&nbsp;Kz</span>
                 <s class="preco-anterior">
@@ -319,7 +364,7 @@
                   type="button"
                   class="botao botao-contorno"
                   data-detalhes="7"
-                  aria-label="Ver detalhes de Smartphone Nuvo X5"
+                  aria-label="Ver detalhes de Iphone X"
                 >
                   Ver detalhes
                 </button>
@@ -327,7 +372,7 @@
                   type="button"
                   class="botao botao-principal botao-adicionar"
                   data-adicionar="7"
-                  aria-label="Adicionar ao carrinho: Smartphone Nuvo X5"
+                  aria-label="Adicionar ao carrinho: Iphone X"
                 >
                   Adicionar ao carrinho
                 </button>
@@ -337,8 +382,8 @@
           <article class="cartao-produto" data-id="9">
             <img
               class="imagem-produto"
-              src="imagens/smartphones.svg"
-              alt="Ilustração de Smartphone Orion 12 Pro"
+              src="img-telefones/xiaomi_18proMax.png"
+              alt="Ilustração de Smartphone Xiaomi Redmi"
               loading="lazy"
               width="400"
               height="300"
@@ -346,15 +391,17 @@
 
             <div class="informacao-produto">
               <p class="categoria-produto">Telemóveis · Smartphones</p>
-              <h3 class="nome-produto">Smartphone Orion 12 Pro</h3>
-              <p class="bloco-preco"><span class="preco-produto">520&nbsp;000&nbsp;Kz</span></p>
+              <h3 class="nome-produto">Smartphone Xiaomi Redmi</h3>
+              <p class="bloco-preco">
+                <span class="preco-produto">520&nbsp;000&nbsp;Kz</span>
+              </p>
               <p class="estado-stock">Em stock: 5 unidades</p>
               <div class="accoes-produto">
                 <button
                   type="button"
                   class="botao botao-contorno"
                   data-detalhes="9"
-                  aria-label="Ver detalhes de Smartphone Orion 12 Pro"
+                  aria-label="Ver detalhes de Smartphone Xiaomi Redmi"
                 >
                   Ver detalhes
                 </button>
@@ -362,7 +409,7 @@
                   type="button"
                   class="botao botao-principal botao-adicionar"
                   data-adicionar="9"
-                  aria-label="Adicionar ao carrinho: Smartphone Orion 12 Pro"
+                  aria-label="Adicionar ao carrinho: Smartphone Xiaomi Redmi"
                 >
                   Adicionar ao carrinho
                 </button>
@@ -372,7 +419,7 @@
           <article class="cartao-produto" data-id="11">
             <img
               class="imagem-produto"
-              src="imagens/auscultadores.svg"
+              src="img-acessorios/auricular.jpg"
               alt="Ilustração de Auscultadores Eco ANC"
               loading="lazy"
               width="400"
@@ -413,7 +460,7 @@
           <article class="cartao-produto" data-id="13">
             <img
               class="imagem-produto"
-              src="imagens/ratos.svg"
+              src="img-acessorios/mouse.jpeg"
               alt="Ilustração de Rato Sem Fios Deslize M2"
               loading="lazy"
               width="400"
@@ -501,7 +548,9 @@
       <div class="contentor grelha-rodape">
         <div>
           <p class="logotipo logotipo-rodape">
-            <svg class="imagem-logotipo" aria-hidden="true"><use href="#icone-logotipo" /></svg>
+            <svg class="imagem-logotipo" aria-hidden="true">
+              <use href="#icone-logotipo" />
+            </svg>
             <span class="nome-loja">ElectroTech</span>
           </p>
           <p>Loja de demonstração de dispositivos electrónicos.</p>
@@ -529,14 +578,20 @@
         <div>
           <h2 class="titulo-rodape">Redes sociais</h2>
           <div class="redes-sociais">
-            <button type="button" class="botao-rede" data-rede="Facebook">Facebook</button>
-            <button type="button" class="botao-rede" data-rede="Instagram">Instagram</button>
-            <button type="button" class="botao-rede" data-rede="WhatsApp">WhatsApp</button>
+            <button type="button" class="botao-rede" data-rede="Facebook">
+              Facebook
+            </button>
+            <button type="button" class="botao-rede" data-rede="Instagram">
+              Instagram
+            </button>
+            <button type="button" class="botao-rede" data-rede="WhatsApp">
+              WhatsApp
+            </button>
           </div>
           <h2 class="titulo-rodape">Pagamentos</h2>
           <p>
-            Multicaixa Express, transferência bancária e pagamento na entrega (informação
-            demonstrativa).
+            Multicaixa Express, transferência bancária e pagamento na entrega
+            (informação demonstrativa).
           </p>
         </div>
       </div>
@@ -548,7 +603,11 @@
     </footer>
 
     <!-- Janela: detalhes do produto -->
-    <dialog id="janela-detalhes" class="janela-detalhes" aria-labelledby="titulo-detalhes">
+    <dialog
+      id="janela-detalhes"
+      class="janela-detalhes"
+      aria-labelledby="titulo-detalhes"
+    >
       <button
         type="button"
         class="botao-icone botao-fechar"
@@ -561,12 +620,23 @@
     </dialog>
 
     <!-- Janela: carrinho de compras -->
-    <dialog id="carrinho-compras" class="carrinho-compras" aria-labelledby="titulo-carrinho">
+    <dialog
+      id="carrinho-compras"
+      class="carrinho-compras"
+      aria-labelledby="titulo-carrinho"
+    >
       <div class="estrutura-carrinho">
         <div class="topo-carrinho">
           <h2 id="titulo-carrinho">O seu carrinho</h2>
-          <button type="button" class="botao-icone" data-fechar aria-label="Fechar carrinho">
-            <svg class="icone" aria-hidden="true"><use href="#icone-fechar" /></svg>
+          <button
+            type="button"
+            class="botao-icone"
+            data-fechar
+            aria-label="Fechar carrinho"
+          >
+            <svg class="icone" aria-hidden="true">
+              <use href="#icone-fechar" />
+            </svg>
           </button>
         </div>
         <div class="corpo-carrinho">
@@ -584,7 +654,10 @@
             <span>Total da compra</span>
             <strong id="total-compra"></strong>
           </p>
-          <a class="botao botao-principal botao-finalizar" href="finalizar.html">
+          <a
+            class="botao botao-principal botao-finalizar"
+            href="finalizar.html"
+          >
             Finalizar compra
           </a>
         </div>
@@ -592,14 +665,25 @@
     </dialog>
 
     <!-- Janela: perfil do utilizador -->
-    <dialog id="janela-utilizador" class="janela-utilizador" aria-labelledby="titulo-utilizador">
-      <button type="button" class="botao-icone botao-fechar" data-fechar aria-label="Fechar perfil">
+    <dialog
+      id="janela-utilizador"
+      class="janela-utilizador"
+      aria-labelledby="titulo-utilizador"
+    >
+      <button
+        type="button"
+        class="botao-icone botao-fechar"
+        data-fechar
+        aria-label="Fechar perfil"
+      >
         <svg class="icone" aria-hidden="true"><use href="#icone-fechar" /></svg>
       </button>
       <form id="formulario-utilizador" class="formulario-utilizador">
         <h2 id="titulo-utilizador">O seu perfil</h2>
         <p id="saudacao-utilizador"></p>
-        <label for="campo-nome-utilizador">Nome (guardado apenas neste navegador)</label>
+        <label for="campo-nome-utilizador"
+          >Nome (guardado apenas neste navegador)</label
+        >
         <input
           type="text"
           id="campo-nome-utilizador"
@@ -607,11 +691,18 @@
           maxlength="40"
           autocomplete="given-name"
         />
-        <button type="submit" class="botao botao-principal">Guardar nome</button>
+        <button type="submit" class="botao botao-principal">
+          Guardar nome
+        </button>
       </form>
     </dialog>
 
     <!-- Mensagens de feedback -->
-    <div id="area-notificacoes" class="area-notificacoes" role="status" aria-live="polite"></div>
+    <div
+      id="area-notificacoes"
+      class="area-notificacoes"
+      role="status"
+      aria-live="polite"
+    ></div>
   </body>
 </html>
